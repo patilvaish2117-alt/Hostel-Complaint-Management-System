@@ -1,6 +1,12 @@
-
 import { useEffect, useState } from 'react';
 import api from '../api/axios';
+import {
+  CheckCircleIcon,
+  ClipboardIcon,
+  ClockIcon,
+  RefreshIcon,
+  SparklesIcon,
+} from '../components/Icons';
 
 const STATUSES = ['Pending', 'In Progress', 'Resolved'];
 
@@ -37,7 +43,7 @@ export default function AdminDashboard() {
       const response = await api.patch(`/complaints/${id}/status`, { status });
 
       setComplaints((prev) =>
-        prev.map((item) => item._id === id ? response.data : item)
+        prev.map((item) => (item._id === id ? response.data : item))
       );
 
       setMessage('Complaint status updated successfully.');
@@ -48,9 +54,9 @@ export default function AdminDashboard() {
     }
   };
 
-  const pending = complaints.filter(c => c.status === 'Pending').length;
-  const inProgress = complaints.filter(c => c.status === 'In Progress').length;
-  const resolved = complaints.filter(c => c.status === 'Resolved').length;
+  const pending = complaints.filter((c) => c.status === 'Pending').length;
+  const inProgress = complaints.filter((c) => c.status === 'In Progress').length;
+  const resolved = complaints.filter((c) => c.status === 'Resolved').length;
 
   return (
     <div className="page-container">
@@ -61,8 +67,9 @@ export default function AdminDashboard() {
             Manage and monitor all hostel complaints.
           </p>
         </div>
-        <button className="btn btn-secondary" onClick={fetchComplaints}>
-          Refresh
+        <button className="btn btn-secondary" onClick={fetchComplaints} disabled={loading}>
+          <RefreshIcon size={16} />
+          <span>Refresh</span>
         </button>
       </div>
 
@@ -70,31 +77,62 @@ export default function AdminDashboard() {
       {message && <div className="alert alert-success">{message}</div>}
 
       <div className="stats-grid">
-        <div className="card stat-card">
-          <h3>Total Complaints</h3>
-          <p>{complaints.length}</p>
+        <div className="stat-card">
+          <div className="stat-info">
+            <div className="stat-label">Total Complaints</div>
+            <div className="stat-value">{complaints.length}</div>
+          </div>
+          <div className="stat-icon">
+            <ClipboardIcon size={22} />
+          </div>
         </div>
-        <div className="card stat-card">
-          <h3>Pending</h3>
-          <p>{pending}</p>
+
+        <div className="stat-card stat-pending">
+          <div className="stat-info">
+            <div className="stat-label">Pending</div>
+            <div className="stat-value">{pending}</div>
+          </div>
+          <div className="stat-icon">
+            <ClockIcon size={22} />
+          </div>
         </div>
-        <div className="card stat-card">
-          <h3>In Progress</h3>
-          <p>{inProgress}</p>
+
+        <div className="stat-card stat-progress">
+          <div className="stat-info">
+            <div className="stat-label">In Progress</div>
+            <div className="stat-value">{inProgress}</div>
+          </div>
+          <div className="stat-icon">
+            <SparklesIcon size={22} />
+          </div>
         </div>
-        <div className="card stat-card">
-          <h3>Resolved</h3>
-          <p>{resolved}</p>
+
+        <div className="stat-card stat-resolved">
+          <div className="stat-info">
+            <div className="stat-label">Resolved</div>
+            <div className="stat-value">{resolved}</div>
+          </div>
+          <div className="stat-icon">
+            <CheckCircleIcon size={22} />
+          </div>
         </div>
       </div>
 
       <div className="card">
-        <h3>All Student Complaints</h3>
+        <div className="card-header">
+          <h3>All Student Complaints</h3>
+        </div>
 
         {loading ? (
-          <div className="loading-box">Loading complaints...</div>
+          <div className="loading-box">
+            <div className="spinner" />
+            <span>Loading complaints...</span>
+          </div>
         ) : complaints.length === 0 ? (
           <div className="empty-state">
+            <div className="empty-icon">
+              <ClipboardIcon size={24} />
+            </div>
             <p>No complaints have been submitted yet.</p>
           </div>
         ) : (
@@ -116,15 +154,21 @@ export default function AdminDashboard() {
                     <td>
                       <strong>{complaint.student?.name || 'Unknown'}</strong>
                       <br />
-                      {complaint.student?.email || ''}
+                      <span style={{ fontSize: '0.82rem', color: 'var(--text-muted)' }}>
+                        {complaint.student?.email || ''}
+                      </span>
                     </td>
                     <td>
                       <strong>{complaint.title}</strong>
                       <br />
-                      {complaint.description}
+                      <span style={{ fontSize: '0.86rem', color: 'var(--text-muted)' }}>
+                        {complaint.description}
+                      </span>
                     </td>
-                    <td>{complaint.category}</td>
-                    <td>{complaint.roomNumber}</td>
+                    <td>
+                      <span className="complaint-category">{complaint.category}</span>
+                    </td>
+                    <td className="font-medium">{complaint.roomNumber}</td>
                     <td>
                       {complaint.createdAt
                         ? new Date(complaint.createdAt).toLocaleDateString()
@@ -132,6 +176,7 @@ export default function AdminDashboard() {
                     </td>
                     <td>
                       <select
+                        className="status-select"
                         value={complaint.status || 'Pending'}
                         onChange={(e) =>
                           handleStatusChange(complaint._id, e.target.value)

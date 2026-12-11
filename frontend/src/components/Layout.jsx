@@ -1,5 +1,16 @@
 import { useState } from 'react';
 import { NavLink, Outlet, useNavigate } from 'react-router-dom';
+import {
+  BuildingIcon,
+  ClipboardIcon,
+  CloseIcon,
+  DashboardIcon,
+  FilePlusIcon,
+  LogOutIcon,
+  MenuIcon,
+  ShieldIcon,
+  UserIcon,
+} from './Icons';
 import { useAuth } from '../context/AuthContext';
 
 export default function Layout() {
@@ -21,7 +32,9 @@ export default function Layout() {
       <aside className={`sidebar ${sidebarOpen ? 'open' : ''}`}>
         <div className="sidebar-header">
           <div className="brand">
-            <span className="brand-icon">H</span>
+            <span className="brand-icon">
+              <BuildingIcon size={22} />
+            </span>
             <div>
               <div className="brand-title">HostelCare</div>
               <div className="brand-subtitle">Complaint Portal</div>
@@ -33,54 +46,60 @@ export default function Layout() {
             onClick={closeSidebar}
             aria-label="Close navigation"
           >
-            ✕
+            <CloseIcon size={18} />
           </button>
         </div>
 
-        
-<nav className="sidebar-nav">
-  {role === 'admin' ? (
-    <NavLink
-      to="/admin-dashboard"
-      onClick={closeSidebar}
-      className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}
-    >
-      Admin Dashboard
-    </NavLink>
-  ) : (
-    <>
-      <NavLink
-        to="/dashboard"
-        onClick={closeSidebar}
-        className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}
-      >
-        Dashboard
-      </NavLink>
+        <nav className="sidebar-nav">
+          {role === 'admin' ? (
+            <NavLink
+              to="/admin-dashboard"
+              onClick={closeSidebar}
+              className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}
+            >
+              <ShieldIcon size={18} />
+              <span>Admin Dashboard</span>
+            </NavLink>
+          ) : (
+            <>
+              <NavLink
+                to="/dashboard"
+                onClick={closeSidebar}
+                className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}
+              >
+                <DashboardIcon size={18} />
+                <span>Dashboard</span>
+              </NavLink>
 
-      <NavLink
-        to="/submit-complaint"
-        onClick={closeSidebar}
-        className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}
-      >
-        Submit Complaint
-      </NavLink>
+              <NavLink
+                to="/submit-complaint"
+                onClick={closeSidebar}
+                className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}
+              >
+                <FilePlusIcon size={18} />
+                <span>Submit Complaint</span>
+              </NavLink>
 
-      <NavLink
-        to="/my-complaints"
-        onClick={closeSidebar}
-        className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}
-      >
-        My Complaints
-      </NavLink>
-    </>
-  )}
-</nav>
-
+              <NavLink
+                to="/my-complaints"
+                onClick={closeSidebar}
+                className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}
+              >
+                <ClipboardIcon size={18} />
+                <span>My Complaints</span>
+              </NavLink>
+            </>
+          )}
+        </nav>
 
         <div className="sidebar-footer">
-          <div className="user-role-badge">Role: {role || 'student'}</div>
+          <div className="user-role-badge">
+            <UserIcon size={14} />
+            <span>Role: {role || 'student'}</span>
+          </div>
           <button type="button" className="btn-logout" onClick={handleLogout}>
-            Logout
+            <LogOutIcon size={16} />
+            <span>Logout</span>
           </button>
         </div>
       </aside>
@@ -93,7 +112,7 @@ export default function Layout() {
             onClick={() => setSidebarOpen(true)}
             aria-label="Open navigation"
           >
-            ☰
+            <MenuIcon size={20} />
           </button>
           <h1 className="topbar-title">Hostel Complaint Management System</h1>
         </header>

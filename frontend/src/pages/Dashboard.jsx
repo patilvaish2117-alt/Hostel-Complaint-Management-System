@@ -1,6 +1,13 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import api from '../api/axios';
+import {
+  CheckCircleIcon,
+  ClipboardIcon,
+  ClockIcon,
+  PlusIcon,
+  SparklesIcon,
+} from '../components/Icons';
 
 export default function Dashboard() {
   const [complaints, setComplaints] = useState([]);
@@ -47,32 +54,59 @@ export default function Dashboard() {
           <p className="page-subtitle">Overview of your hostel complaints and statuses</p>
         </div>
         <Link to="/submit-complaint" className="btn btn-primary">
-          + New Complaint
+          <PlusIcon size={16} />
+          <span>New Complaint</span>
         </Link>
       </div>
 
       {error && <div className="alert alert-error">{error}</div>}
 
       {loading ? (
-        <div className="loading-box">Loading dashboard...</div>
+        <div className="loading-box">
+          <div className="spinner" />
+          <span>Loading dashboard...</span>
+        </div>
       ) : (
         <>
           <div className="stats-grid">
             <div className="stat-card">
-              <div className="stat-label">Total Complaints</div>
-              <div className="stat-value">{total}</div>
+              <div className="stat-info">
+                <div className="stat-label">Total Complaints</div>
+                <div className="stat-value">{total}</div>
+              </div>
+              <div className="stat-icon">
+                <ClipboardIcon size={22} />
+              </div>
             </div>
+
             <div className="stat-card stat-pending">
-              <div className="stat-label">Pending</div>
-              <div className="stat-value">{pending}</div>
+              <div className="stat-info">
+                <div className="stat-label">Pending</div>
+                <div className="stat-value">{pending}</div>
+              </div>
+              <div className="stat-icon">
+                <ClockIcon size={22} />
+              </div>
             </div>
+
             <div className="stat-card stat-progress">
-              <div className="stat-label">In Progress</div>
-              <div className="stat-value">{inProgress}</div>
+              <div className="stat-info">
+                <div className="stat-label">In Progress</div>
+                <div className="stat-value">{inProgress}</div>
+              </div>
+              <div className="stat-icon">
+                <SparklesIcon size={22} />
+              </div>
             </div>
+
             <div className="stat-card stat-resolved">
-              <div className="stat-label">Resolved</div>
-              <div className="stat-value">{resolved}</div>
+              <div className="stat-info">
+                <div className="stat-label">Resolved</div>
+                <div className="stat-value">{resolved}</div>
+              </div>
+              <div className="stat-icon">
+                <CheckCircleIcon size={22} />
+              </div>
             </div>
           </div>
 
@@ -86,9 +120,13 @@ export default function Dashboard() {
 
             {recentComplaints.length === 0 ? (
               <div className="empty-state">
+                <div className="empty-icon">
+                  <ClipboardIcon size={24} />
+                </div>
                 <p>You have not submitted any complaints yet.</p>
                 <Link to="/submit-complaint" className="btn btn-primary">
-                  Submit Your First Complaint
+                  <PlusIcon size={16} />
+                  <span>Submit Your First Complaint</span>
                 </Link>
               </div>
             ) : (

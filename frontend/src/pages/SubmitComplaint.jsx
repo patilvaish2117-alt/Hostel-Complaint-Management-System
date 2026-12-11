@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import api from '../api/axios';
+import { FilePlusIcon } from '../components/Icons';
 
 const CATEGORIES = [
   'Electrical',
@@ -122,7 +123,8 @@ export default function SubmitComplaint() {
               Cancel
             </button>
             <button type="submit" className="btn btn-primary" disabled={loading}>
-              {loading ? 'Submitting...' : 'Submit Complaint'}
+              <FilePlusIcon size={16} />
+              <span>{loading ? 'Submitting...' : 'Submit Complaint'}</span>
             </button>
           </div>
         </form>

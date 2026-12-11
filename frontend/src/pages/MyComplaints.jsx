@@ -1,6 +1,13 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import api from '../api/axios';
+import {
+  ClipboardIcon,
+  CloseIcon,
+  EditIcon,
+  PlusIcon,
+  TrashIcon,
+} from '../components/Icons';
 
 const CATEGORIES = [
   'Electrical',
@@ -127,7 +134,8 @@ export default function MyComplaints() {
           <p className="page-subtitle">Track, edit, or delete your submitted complaints</p>
         </div>
         <Link to="/submit-complaint" className="btn btn-primary">
-          + New Complaint
+          <PlusIcon size={16} />
+          <span>New Complaint</span>
         </Link>
       </div>
 
@@ -135,12 +143,19 @@ export default function MyComplaints() {
       {actionMessage && <div className="alert alert-success">{actionMessage}</div>}
 
       {loading ? (
-        <div className="loading-box">Loading complaints...</div>
+        <div className="loading-box">
+          <div className="spinner" />
+          <span>Loading complaints...</span>
+        </div>
       ) : complaints.length === 0 ? (
         <div className="card empty-state">
+          <div className="empty-icon">
+            <ClipboardIcon size={24} />
+          </div>
           <p>No complaints found.</p>
           <Link to="/submit-complaint" className="btn btn-primary">
-            Submit a Complaint
+            <PlusIcon size={16} />
+            <span>Submit a Complaint</span>
           </Link>
         </div>
       ) : (
@@ -172,7 +187,8 @@ export default function MyComplaints() {
                   className="btn btn-secondary btn-sm"
                   onClick={() => openEditModal(complaint)}
                 >
-                  Edit
+                  <EditIcon size={14} />
+                  <span>Edit</span>
                 </button>
                 <button
                   type="button"
@@ -180,7 +196,8 @@ export default function MyComplaints() {
                   onClick={() => handleDelete(complaint._id)}
                   disabled={deletingId === complaint._id}
                 >
-                  {deletingId === complaint._id ? 'Deleting...' : 'Delete'}
+                  <TrashIcon size={14} />
+                  <span>{deletingId === complaint._id ? 'Deleting...' : 'Delete'}</span>
                 </button>
               </div>
             </div>
@@ -199,7 +216,7 @@ export default function MyComplaints() {
                 onClick={closeEditModal}
                 aria-label="Close modal"
               >
-                ✕
+                <CloseIcon size={18} />
               </button>
             </div>
 
