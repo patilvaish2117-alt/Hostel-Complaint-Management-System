@@ -37,29 +37,45 @@ export default function Layout() {
           </button>
         </div>
 
-        <nav className="sidebar-nav">
-          <NavLink
-            to="/dashboard"
-            onClick={closeSidebar}
-            className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}
-          >
-            Dashboard
-          </NavLink>
-          <NavLink
-            to="/submit-complaint"
-            onClick={closeSidebar}
-            className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}
-          >
-            Submit Complaint
-          </NavLink>
-          <NavLink
-            to="/my-complaints"
-            onClick={closeSidebar}
-            className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}
-          >
-            My Complaints
-          </NavLink>
-        </nav>
+        
+<nav className="sidebar-nav">
+  {role === 'admin' ? (
+    <NavLink
+      to="/admin-dashboard"
+      onClick={closeSidebar}
+      className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}
+    >
+      Admin Dashboard
+    </NavLink>
+  ) : (
+    <>
+      <NavLink
+        to="/dashboard"
+        onClick={closeSidebar}
+        className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}
+      >
+        Dashboard
+      </NavLink>
+
+      <NavLink
+        to="/submit-complaint"
+        onClick={closeSidebar}
+        className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}
+      >
+        Submit Complaint
+      </NavLink>
+
+      <NavLink
+        to="/my-complaints"
+        onClick={closeSidebar}
+        className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}
+      >
+        My Complaints
+      </NavLink>
+    </>
+  )}
+</nav>
+
 
         <div className="sidebar-footer">
           <div className="user-role-badge">Role: {role || 'student'}</div>

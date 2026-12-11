@@ -21,7 +21,10 @@ export default function Login() {
       const response = await api.post('/auth/login', { email, password });
       const { token, role } = response.data;
       login(token, role);
-      navigate('/dashboard', { replace: true });
+     navigate(
+       role === 'admin' ? '/admin-dashboard' : '/dashboard',
+       { replace: true }
+   );
     } catch (err) {
       setError(
         err.response?.data?.message || 'Unable to sign in. Please check your credentials.'

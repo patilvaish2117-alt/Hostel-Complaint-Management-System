@@ -4,9 +4,12 @@ const Complaint = require("../models/Complaint");
 exports.createComplaint = async (req, res) => {
     try {
         const complaint = await Complaint.create({
-            ...req.body,
-            student: req.user.id
-        });
+    title: req.body.title,
+    category: req.body.category,
+    roomNumber: req.body.roomNumber,
+    description: req.body.description,
+    student: req.user.id
+});
         res.status(201).json(complaint);
     } catch (error) {
         res.status(400).json({ message: error.message });
@@ -28,17 +31,27 @@ exports.getComplaints = async (req, res) => {
 };
 
 // Update complaint
+
+// Update complaint details
 exports.updateComplaint = async (req, res) => {
     try {
+        const { title, category, roomNumber, description } = req.body;
+
+        const updates = {};
+        if (title !== undefined) updates.title = title;
+        if (category !== undefined) updates.category = category;
+        if (roomNumber !== undefined) updates.roomNumber = roomNumber;
+        if (description !== undefined) updates.description = description;
+
         const filter = req.user.role === "admin"
             ? { _id: req.params.id }
             : { _id: req.params.id, student: req.user.id };
 
         const complaint = await Complaint.findOneAndUpdate(
             filter,
-            req.body,
+            updates,
             { new: true, runValidators: true }
-        );
+        ).populate("student", "name email");
 
         if (!complaint) {
             return res.status(404).json({ message: "Complaint not found" });
@@ -49,6 +62,34 @@ exports.updateComplaint = async (req, res) => {
         res.status(400).json({ message: error.message });
     }
 };
+
+// Admin-only status update
+exports.updateComplaintStatus = async (req, res) => {
+    try {
+        const { status } = req.body;
+
+        const allowedStatuses = ["Pending", "In Progress", "Resolved"];
+
+        if (!allowedStatuses.includes(status)) {
+            return res.status(400).json({ message: "Invalid complaint status" });
+        }
+
+        const complaint = await Complaint.findByIdAndUpdate(
+            req.params.id,
+            { status },
+            { new: true, runValidators: true }
+        ).populate("student", "name email");
+
+        if (!complaint) {
+            return res.status(404).json({ message: "Complaint not found" });
+        }
+
+        res.json(complaint);
+    } catch (error) {
+        res.status(400).json({ message: error.message });
+    }
+};
+
 
 // Delete complaint
 exports.deleteComplaint = async (req, res) => {
